@@ -187,7 +187,7 @@ V.place = name => {
   const bd = wd.indexOf(Math.max(...wd)), refunds = sum(list.filter(r => r.o < 0), r => -r.o);
   let h = `<div class="head">${back('spent', 'Spent')}<h1>${esc(name)}</h1><div class="two big"><div>${tag(x.total)}</div></div></div><section class="slip"><p class="say">`;
   const did = x.live >= x.n / 2 ? 'been here' : /^(Utilities|Insurance|Subscriptions|Fees|School)/.test(x.cat) ? 'paid them' : 'bought from them';
-  h += x.n > 1 ? `You've ${did} <b>${times(x.n)}</b> since ${monthYear(ym(x.first))}, ${everyDays(gap(x))} on average. It runs about <b>${cash(Math.round(sum(list.filter(isBuy), r => r.o) / x.n))}</b> each time.` : x.n ? `Just once, on ${full(x.first)}, ${Math.floor(x.first / 1e4)}.` : 'Nothing counted yet.';
+  h += x.n > 1 ? `You've ${did} <b>${times(x.n)}</b> since ${monthYear(ym(x.first))}, ${everyDays(gap(x))} on average.${x.total > 0 ? ` It runs about <b>${cash(Math.round(x.total / x.n))}</b> each time.` : ''}` : x.n ? `Just once, on ${full(x.first)}, ${Math.floor(x.first / 1e4)}.` : 'Nothing counted yet.';
   if (x.live >= 3 && x.live >= x.n / 2) h += ` You usually go around <b>${around(x.mins / x.live)}</b>${wd[bd] >= x.n * .2 && x.n >= 8 ? `, most often on a <b>${WD[bd]}</b>` : ''}.`;
   if (refunds) h += ` ${cash(refunds)} came back in refunds, and that's taken off the total.`;
   h += `</p><p class="fine">Under <b>${esc(x.cat || wait[0].c)}</b></p><div class="btns"><button type="button" class="btn alt" data-do="kind" data-v="${esc(name)}">Change kind</button><button type="button" class="btn alt" data-do="rename" data-v="${esc(name)}">Rename</button></div></section>`;

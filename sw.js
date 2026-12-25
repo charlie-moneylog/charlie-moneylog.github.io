@@ -1,5 +1,5 @@
 /* Keeps the app itself on the phone so it opens fast and with no signal. The log never goes through here. */
-const VERSION = "ml-2026.12.25-1";
+const VERSION = "ml-2026.12.25-2";
 const FILES = ["./", "index.html", "styles.css", "app.js", "config.js", "manifest.webmanifest", "fonts/sofia-sans.woff2", "fonts/sofia-sans-extra-condensed.woff2", "icons/icon-192.png", "icons/icon-512.png", "icons/apple-touch-icon.png"];
 self.addEventListener("install", e => e.waitUntil((async () => {
   const c = await caches.open(VERSION);
